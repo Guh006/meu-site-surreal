@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style> body { background: #0f172a; color: white; } </style>
+</head>
+<body class="p-10">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-10">
+            <h1 class="text-4xl font-bold text-indigo-400">Painel de Controle</h1>
+            <a href="/" class="text-gray-400 hover:text-white">← Voltar</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Criar Usuário -->
+            <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 h-fit">
+                <h2 class="text-xl font-bold mb-4">Criar Usuário</h2>
+                <form action="/admin/create" method="POST" class="space-y-4">
+                    <input type="text" name="username" placeholder="Usuário" class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white outline-none">
+                    <input type="password" name="password" placeholder="Senha" class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white outline-none">
+                    <select name="role" class="w-full p-2 rounded bg-gray-900 border border-gray-600 text-white">
+                        <option value="user">Usuário</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <button class="w-full p-2 bg-indigo-600 rounded font-bold hover:bg-indigo-500">Criar</button>
+                </form>
+            </div>
+
+            <!-- Lista de Usuários -->
+            <div class="md:col-span-2 bg-gray-800 p-6 rounded-2xl border border-gray-700">
+                <h2 class="text-xl font-bold mb-4">Usuários Cadastrados</h2>
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-gray-400 border-b border-gray-700">
+                            <th class="pb-2">Nome</th>
+                            <th class="pb-2">Cargo</th>
+                            <th class="pb-2">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(u => { %>
+                        <tr class="border-b border-gray-700/50">
+                            <td class="py-3"><%= u.username %></td>
+                            <td><span class="px-2 py-1 text-xs rounded <%= u.role === 'admin' ? 'bg-purple-900 text-purple-200' : 'bg-gray-700 text-gray-300' %>"><%= u.role %></span></td>
+                            <td>
+                                <form action="/admin/toggle-role" method="POST" class="inline">
+                                    <input type="hidden" name="userId" value="<%= u._id %>">
+                                    <button class="text-sm text-indigo-400 hover:underline">Alterar Permissão</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

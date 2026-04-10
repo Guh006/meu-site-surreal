@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0f172a; color: white; }
+        .glow { box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center justify-center">
+    <div class="text-center space-y-6">
+        <h1 class="text-6xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+            Olá, <%= user.username %>!
+        </h1>
+        <p class="text-gray-400 text-xl">Seu nível de acesso é: <span class="text-indigo-400 font-bold uppercase"><%= user.role %></span></p>
+        <div class="flex gap-4 justify-center">
+            <% if(user.role === 'admin') { %>
+                <a href="/admin" class="px-6 py-3 bg-indigo-600 rounded-full font-bold glow hover:bg-indigo-500 transition-all">Painel Admin</a>
+            <% } %>
+            <a href="/logout" class="px-6 py-3 bg-gray-800 rounded-full font-bold hover:bg-gray-700 transition-all">Sair</a>
+        </div>
+    </div>
+</body>
+</html>
